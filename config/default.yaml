@@ -1,0 +1,51 @@
+input:
+  source: 0
+  width: 640
+  height: 480
+  fps: 20
+
+detection:
+  min_area_px: 450
+  background_history: 500
+  background_threshold: 18
+  learning_rate: -1
+  blur_kernel: 5
+  optical_flow_min_magnitude: 0.35
+  severity_area_warning: 8000
+  severity_area_emergency: 42000
+  smoothing_window: 8
+
+geofence:
+  zones:
+    - name: ignition-zone
+      severity_boost: emergency
+      polygon:
+        - [420, 180]
+        - [610, 180]
+        - [610, 420]
+        - [420, 420]
+
+telemetry:
+  mqtt:
+    enabled: false
+    host: localhost
+    port: 1883
+    topic: deepgas/alerts
+    client_id: deepgas-mvp
+    username:
+    password:
+
+ui:
+  preview: true
+  draw_debug: true
+
+reporting:
+  enabled: true
+  report_path: reports/latest_report.md
+  events_path: reports/latest_events.jsonl
+  csv_path: reports/latest_events.csv
+  summary_path: reports/latest_summary.json
+  charts_dir: reports/latest_charts
+  runs_dir: reports/runs
+  archive_runs: true
+  title: DeepGas Simulation Report
